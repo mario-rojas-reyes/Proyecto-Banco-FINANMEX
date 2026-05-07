@@ -1,0 +1,26 @@
+<h2>Lista Completa de Usuarios y Cuentas</h2>
+
+<table border="1" width="100%" cellpadding="10" style="border-collapse: collapse; text-align: left;">
+  <thead style="background-color: #f0f0f0;">
+    <tr>
+      <th>ID</th>
+      <th>Rol</th>
+      <th>Correo</th>
+      <th>Nombre Cliente</th>
+      <th>Tarjeta</th>
+      <th>Saldo</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (u of usuarios$ | async; track u.USU_ID) {
+      <tr>
+        <td>{{ u.USU_ID }}</td>
+        <td>{{ u.Rol }}</td>
+        <td>{{ u.USU_Correo }}</td>
+        <td>{{ u.Nombre || '---' }}</td>
+        <td>{{ u.Tarjeta || 'Sin Cuenta' }}</td>
+        <td>{{ u.Saldo | currency:'MXN' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

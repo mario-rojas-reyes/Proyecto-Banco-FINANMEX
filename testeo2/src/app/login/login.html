@@ -1,0 +1,101 @@
+<ion-content>
+
+  <main class="LOGIN">
+    <div class="image-container">
+    <img
+      class="background-image"
+      src="assets/image-3.png"
+      alt="Edificio moderno de un banco"
+    />
+    <div class="image-overlay"></div>
+
+    <div class="text-content">
+      <div class="welcome-text">
+        <h1>Bienvenido a FINANMEX</h1>
+        <p>Por favor ingresa tu Email y Contraseña para poder entrar.</p>
+      </div>
+      <nav class="registration-link">
+        <p>
+          <span>¿Aun no tienes cuenta? </span>
+          <a routerLink="/crear-cuenta"> Regístrate aquí. </a>
+        </p>
+      </nav>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <header class="logo-header">
+      <img
+        src="assets/logo-finanmex1.png"
+        alt="Logo de FINANMEX"
+        class="form-logo"
+      />
+    </header>
+
+    <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+      <div class="input-group">
+        <label for="email-input">Email</label>
+        <div class="input-wrapper">
+          <img class="input-icon" src="assets/sobre.png" alt="" />
+          <input
+            type="email"
+            id="email-input"
+            name="email"
+            class="styled-input"
+            placeholder="Introduce tu Email"
+            required
+            email
+            [(ngModel)]="email"
+            #emailInput="ngModel"
+            [class.invalid-input]="emailInput.invalid && (emailInput.dirty || emailInput.touched || loginForm.submitted)"
+            aria-describedby="email-error"
+            [attr.aria-invalid]="emailInput.invalid && (emailInput.dirty || emailInput.touched || loginForm.submitted)"
+          />
+        </div>
+         <div id="email-error" *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched || loginForm.submitted)" class="validation-error-login">
+             <span *ngIf="emailInput.errors?.['required']">El correo es requerido.</span>
+             <span *ngIf="emailInput.errors?.['email']">Formato de correo inválido.</span>
+          </div>
+      </div>
+
+      <div class="input-group">
+        <label for="password-input">Contraseña</label>
+        <div class="input-wrapper">
+          <img class="input-icon" src="assets/Group.png" alt="" />
+          <input
+            type="password"
+            id="password-input"
+            name="password"
+            class="styled-input"
+            placeholder="Introduce tu Contraseña"
+            required
+            [(ngModel)]="password"
+             #passwordInput="ngModel"
+             [class.invalid-input]="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched || loginForm.submitted)"
+             aria-describedby="password-error"
+             [attr.aria-invalid]="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched || loginForm.submitted)"
+          />
+        </div>
+         <div id="password-error" *ngIf="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched || loginForm.submitted)" class="validation-error-login">
+             <span *ngIf="passwordInput.errors?.['required']">La contraseña es requerida.</span>
+          </div>
+      </div>
+
+      <p *ngIf="loginError" class="login-error-message">{{ loginError }}</p>
+
+      <button type="submit" class="entrar-btn" [disabled]="!loginForm.form.valid">Entrar</button>
+      <div *ngIf="biometricAvailable" style="text-align: center; margin-top: 25px; cursor: pointer;" (click)="loginWithBiometrics()">
+        <ion-icon name="finger-print-outline" style="font-size: 48px; color: #47cdff;"></ion-icon>
+        <p style="color: #a0c3ff; font-size: 0.9rem; margin-top: 5px;">Ingresar con Huella</p>
+      </div>
+      <div class="forgot-password-link">
+        <a routerLink="/recuperar-contrasena">¿Olvidaste tu contraseña?</a>
+      </div>
+    </form>
+  </div>
+  </main>
+
+</ion-content>
+
+
+

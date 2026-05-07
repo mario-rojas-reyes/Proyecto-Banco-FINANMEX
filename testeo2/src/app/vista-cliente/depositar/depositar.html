@@ -1,0 +1,112 @@
+<ion-content > 
+<main class="VISTA-CLIENTE">
+  <header class="main-header">
+    <button class="menu-toggle" type="button" (click)="onVolver()" aria-label="Regresar"></button>
+    <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+  </header>
+
+  <div class="main-content">
+    <div class="background-container">
+      <img class="background-image" src="assets/background.png" alt="Fondo arquitectónico del banco" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="send-money-action">
+        <div class="icon-circle">
+          <img src="assets/Retiros.png" alt="Icono de depósito" /> </div>
+        <p class="action-text-titulo">Realizar Depósito</p> </div>
+
+      <div class="transfer-card">
+        <h2 class="card-title">DEPÓSITO A CUENTA</h2>
+        <p class="card-label">Ingresa los datos del depósito</p>
+        <hr class="card-divider" />
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+          
+          <div class="select-wrapper" style="grid-column: 1 / -1;"> <select class="card-select" formControlName="modo">
+              <option value="tarjeta">Por número de tarjeta (16 dígitos)</option>
+              <option value="cuenta">Por ID interno de cuenta</option>
+            </select>
+          </div>
+
+          <ng-container *ngIf="form.value.modo === 'tarjeta'">
+            <div class="form-input-container" style="grid-column: 1 / -1;">
+              <input type="text" class="form-input" 
+                     placeholder="Número de tarjeta (16 dígitos)"
+                     maxlength="19" 
+                     (input)="onTarjetaInput($event)" 
+                     [class.invalid-input]="form.get('tarjeta')?.invalid && (form.get('tarjeta')?.touched || form.dirty)"
+                     />
+              <div *ngIf="form.get('tarjeta')?.invalid && (form.get('tarjeta')?.touched || form.dirty)" 
+                   class="validation-error">
+                Debe tener 16 dígitos.
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="form.value.modo === 'cuenta'">
+            <div class="form-input-container" style="grid-column: 1 / -1;">
+              <input type="number" class="form-input" 
+                     formControlName="cuentaId" 
+                     placeholder="ID de cuenta (Ej. 1)"
+                     [class.invalid-input]="form.get('cuentaId')?.invalid && (form.get('cuentaId')?.touched || form.dirty)"
+                     />
+              <div *ngIf="form.get('cuentaId')?.invalid && (form.get('cuentaId')?.touched || form.dirty)" 
+                   class="validation-error">
+                Proporciona un ID válido.
+              </div>
+            </div>
+            
+            <div class="cuentas-ayuda" *ngIf="cuentas?.length" style="grid-column: 1 / -1;">
+              <div class="cuenta-item" *ngFor="let c of cuentas">
+                <strong>{{c.alias}}</strong> (ID: {{c.id}}) - {{c.numero}}
+              </div>
+            </div>
+          </ng-container>
+
+          <div class="form-input-container">
+            <input type="number" class="form-input"
+                   formControlName="monto"
+                   placeholder="Monto a depositar"
+                   step="0.01" 
+                   [class.invalid-input]="form.get('monto')?.invalid && (form.get('monto')?.touched || form.dirty)" />
+            <div *ngIf="form.get('monto')?.invalid && (form.get('monto')?.touched || form.dirty)" 
+                 class="validation-error">
+              Monto debe ser mayor a 0.
+            </div>
+          </div>
+          
+          <div class="form-input-container">
+            <input type="text" class="form-input"
+                   formControlName="concepto"
+                   placeholder="Concepto (opcional)" />
+          </div>
+
+          <button type="submit" class="submit-button" [disabled]="loading || form.invalid">
+            {{ loading ? 'Depositando...' : 'Depositar' }}
+          </button>
+
+          <p class="error-message" *ngIf="errorMsg" style="grid-column: 1 / -1;">
+            {{ errorMsg }}
+          </p>
+          
+          <div class="resultado" *ngIf="okResp" style="grid-column: 1 / -1;">
+            <h3>Depósito exitoso</h3>
+            <p><strong>Folio:</strong> {{ okResp.transferenciaId }}</p>
+
+            <div class="recibo" *ngIf="okResp.recibo">
+              <h4>Recibo</h4>
+              <p><b>Destino:</b> {{ okResp.recibo.destino_tarjeta_mask }}</p>
+              <p><b>Monto:</b> {{ okResp.recibo.monto | currency:'MXN' }}</p>
+              <p><b>Estatus:</b> {{ okResp.recibo.estatus }}</p>
+              <p><b>Fecha:</b> {{ okResp.recibo.fecha | date:'medium' }}</p>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+</ion-content>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Finanmex</string>
+    <string name="title_activity_main">Finanmex</string>
+    <string name="package_name">com.finanmex.app</string>
+    <string name="custom_url_scheme">com.finanmex.app</string>
+</resources>

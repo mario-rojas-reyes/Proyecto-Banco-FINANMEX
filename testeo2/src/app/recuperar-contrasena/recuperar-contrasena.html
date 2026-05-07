@@ -1,0 +1,70 @@
+<ion-content fullscreen>
+
+  <!-- Background element -->
+  <div class="full-screen-background"></div>
+
+  <!-- Main content container -->
+  <main class="page-content">
+    <!-- Header section -->
+    <header class="main-header">
+      <h1>Recuperar Contraseña</h1>
+    </header>
+
+    <!-- Content area for centering the form -->
+    <div class="content-area">
+
+      <!-- The main form card -->
+      <div class="form-card">
+        <!-- Recovery form -->
+        <form class="recovery-form" (ngSubmit)="onSubmit()" #recoveryForm="ngForm" novalidate>
+          <!-- Instructions for the user -->
+          <p class="form-instructions">
+            Ingresa tu correo electrónico asociado a tu cuenta. Te enviaremos un enlace para restablecer tu contraseña
+            si el correo está registrado.
+          </p>
+
+          <!-- Email input group -->
+          <div class="form-group">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" [(ngModel)]="email" placeholder="Ej. tu.correo@dominio.com"
+              required email #emailInput="ngModel"
+              [class.invalid-input]="emailInput.invalid && (emailInput.dirty || emailInput.touched)" />
+            <!-- Validation message for email -->
+            <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="validation-error">
+              <span *ngIf="emailInput.errors?.['required']">El correo es requerido.</span>
+              <span *ngIf="emailInput.errors?.['email']">Ingresa un formato de correo válido.</span>
+            </div>
+          </div>
+
+          <!-- Status/Success message area -->
+          <p class="status-message" *ngIf="mensaje && !errorMensaje">{{ mensaje }}</p>
+          <!-- Error message area -->
+          <p class="error-message" *ngIf="errorMensaje">{{ errorMensaje }}</p>
+
+          <!-- Informational text about limits -->
+          <p class="info-text">
+            El enlace de recuperación será válido por 5 minutos.
+            Si intentas iniciar sesión con una contraseña incorrecta 3 veces, tu cuenta se bloqueará temporalmente.
+          </p>
+
+          <!-- Submit button container -->
+          <div class="submit-button-container">
+            <button type="submit" class="submit-btn-form" [disabled]="!recoveryForm.form.valid || enviando">
+              {{ enviando ? 'Enviando...' : 'Enviar Enlace de Recuperación' }}
+            </button>
+          </div>
+
+        </form> <!-- End of recovery form -->
+      </div> <!-- End of form card -->
+    </div> <!-- End of content area -->
+
+    <!-- Footer section -->
+    <footer class="page-footer">
+      <div class="login-redirect">
+        <p>¿Recordaste tu contraseña o quieres volver?</p>
+        <!-- Use routerLink for Angular navigation -->
+        <a routerLink="/login">[Volver a Iniciar sesión]</a>
+      </div>
+    </footer>
+  </main>
+</ion-content>

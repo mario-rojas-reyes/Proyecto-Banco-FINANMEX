@@ -1,0 +1,58 @@
+<ion-content>
+<main class="VISTA-OPERACIONES">
+  <header class="main-header">
+    <button class="menu-toggle return-button" type="button" aria-label="Volver" (click)="onVolverClick()"></button>
+    <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+    <div style="width: 45px;"></div>
+  </header>
+
+  <div class="main-content">
+    <div class="background-container">
+      <img class="background-image" src="assets/background2.png" alt="Fondo decorativo" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <div *ngIf="loading" class="loading-message">
+      Cargando historial...
+    </div>
+
+    <div *ngIf="!loading">
+      <h1 class="page-title">Historial General de Operaciones</h1>
+
+      <!-- Verificar si hay datos -->
+      <div *ngIf="!loading && historial.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Transferencia</th>
+              <th>Cuenta Origen</th>
+              <th>Cuenta Destino</th>
+              <th>Monto</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Comisión</th>
+              <th>Concepto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of historial">
+              <td>{{ item.TRA_ID }}</td>
+              <td>{{ item.CUB_ID_ORIGEN }}</td>
+              <td>{{ item.CUB_ID_DESTINO }}</td>
+              <td>{{ item.TRA_Monto | currency }}</td>
+              <td>{{ item.TRA_Fecha }}</td>
+              <td>{{ item.TRA_Estatus }}</td>
+              <td>{{ item.TRA_Comision | currency }}</td>
+              <td>{{ item.TRA_Concepto }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Template para cuando no hay datos -->
+      <ng-template #noDataTemplate>
+        <div class="no-data">No hay operaciones registradas.</div>
+      </ng-template>
+    </div>
+  </div>
+</main>
+</ion-content>

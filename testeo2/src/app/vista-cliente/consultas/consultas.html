@@ -1,0 +1,176 @@
+<ion-content>
+
+<main class="VISTA-CLIENTE">
+  <header class="main-header">
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" (click)="onOpcionesClick()"></button>
+    <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+  </header>
+
+  <div class="main-content">
+    <div class="background-container">
+      <img class="background-image" src="assets/fondo-cliente.png" alt="Fondo arquitectónico del banco" />
+    </div>
+
+    <div class="content-wrapper">
+      <div class="account-column">
+        <div class="card-scene">
+          <div class="card-flipper" [class.is-flipped]="isDebitCardFlipped" (click)="flipDebitCard()">
+            <div class="bank-card card-face card-face-front debit-card">
+              <div class="card-header">
+                <span class="bank-name">FINANMEX</span>
+                <div class="card-chip"></div>
+              </div>
+              <div class="card-number">
+                <span>{{ cuentaDebito?.numero || ('**** ' + (debitoId || '').toString().padStart(4,'0')) }}</span>
+              </div>
+              <div class="card-footer">
+                <div class="card-holder-info">
+                  <span class="info-label">Titular</span>
+                  <span class="info-value">{{ cuentaDebito?.titular || '---' }}</span>
+                </div>
+                <div class="card-type">
+                  <span>Débito</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bank-card card-face card-face-back debit-card">
+              <div class="magnetic-stripe"></div>
+              <div class="card-back-content">
+                <div class="card-cvv-info">
+                  <span class="info-label">CVV</span>
+                  <span class="info-value">{{ '123' }}</span>
+                </div>
+                <div class="card-details">
+                  <span class="info-label">Expira</span>
+                  <span class="info-value">{{ '12/28' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna DÉBITO -->
+        <div class="history-container">
+          <h2 class="history-title">Historial</h2>
+
+          <ng-container *ngIf="debitoId; else noDebito">
+            <div *ngIf="loadingDebito" class="history-loading">Cargando...</div>
+
+            <ul class="history-list" *ngIf="!loadingDebito && historyDebito.length > 0; else emptyDebito">
+              <li *ngFor="let row of historyDebito" class="history-item">
+                <div class="history-row">
+                  <div class="history-main">
+                    <span class="history-direction" [class.income]="isIncoming(row, debitoId!)"
+                      [class.expense]="!isIncoming(row, debitoId!)">
+                      {{ isIncoming(row, debitoId!) ? 'Entrada' : 'Salida' }}
+                    </span>
+                    <span class="history-concept">
+                      {{ isIncoming(row, debitoId!) ? row.nombreOrigen : row.nombreDestino }}
+                    </span>
+                  </div>
+                  <div class="history-amount" [class.income]="isIncoming(row, debitoId!)"
+                    [class.expense]="!isIncoming(row, debitoId!)">
+                    {{ (row.monto | number:'1.2-2') }} MXN
+                  </div>
+                </div>
+                <div class="history-meta">
+                  <span>{{ toDate(row.fecha) | date:'dd/MM/yyyy HH:mm' }}</span>
+                  <span class="status">{{ row.estatus }}</span>
+                  <span class="ids">#{{ row.id }}</span>
+                </div>
+              </li>
+            </ul>
+          </ng-container>
+
+          <ng-template #emptyDebito>
+            <div class="history-empty">Sin movimientos.</div>
+          </ng-template>
+          <ng-template #noDebito>
+            <div class="history-empty">No se encontró tarjeta de débito.</div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="account-column">
+        <div class="card-scene">
+          <div class="card-flipper" [class.is-flipped]="isPayrollCardFlipped" (click)="flipPayrollCard()">
+            <div class="bank-card card-face card-face-front payroll-card">
+              <div class="card-header">
+                <span class="bank-name">FINANMEX</span>
+                <div class="card-chip"></div>
+              </div>
+              <div class="card-number">
+                <span>{{ cuentaNomina?.numero || ('**** ' + (nominaId || '').toString().padStart(4,'0')) }}</span>
+              </div>
+              <div class="card-footer">
+                <div class="card-holder-info">
+                  <span class="info-label">Titular</span>
+                  <span class="info-value">{{ cuentaNomina?.titular || '---' }}</span>
+                </div>
+                <div class="card-type">
+                  <span>Nómina</span>
+                </div>
+              </div>
+            </div>
+            <div class="bank-card card-face card-face-back payroll-card">
+              <div class="magnetic-stripe"></div>
+              <div class="card-back-content">
+                <div class="card-cvv-info">
+                  <span class="info-label">CVV</span>
+                  <span class="info-value">{{ '456' }}</span>
+                </div>
+                <div class="card-details">
+                  <span class="info-label">Expira</span>
+                  <span class="info-value">{{ '06/29' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna NÓMINA -->
+        <div class="history-container">
+          <h2 class="history-title">Historial</h2>
+
+          <ng-container *ngIf="nominaId; else noNomina">
+            <div *ngIf="loadingNomina" class="history-loading">Cargando...</div>
+
+            <ul class="history-list" *ngIf="!loadingNomina && historyNomina.length > 0; else emptyNomina">
+              <li *ngFor="let row of historyNomina" class="history-item">
+                <div class="history-row">
+                  <div class="history-main">
+                    <span class="history-direction" [class.income]="isIncoming(row, nominaId!)"
+                      [class.expense]="!isIncoming(row, nominaId!)">
+                      {{ isIncoming(row, nominaId!) ? 'Entrada' : 'Salida' }}
+                    </span>
+                    <span class="history-concept">
+                      {{ isIncoming(row, nominaId!) ? row.nombreOrigen : row.nombreDestino }}
+                    </span>
+                  </div>
+                  <div class="history-amount" [class.income]="isIncoming(row, nominaId!)"
+                    [class.expense]="!isIncoming(row, nominaId!)">
+                    {{ (row.monto | number:'1.2-2') }} MXN
+                  </div>
+                </div>
+                <div class="history-meta">
+                  <span>{{ toDate(row.fecha) | date:'dd/MM/yyyy HH:mm' }}</span>
+                  <span class="status">{{ row.estatus }}</span>
+                  <span class="ids">#{{ row.id }}</span>
+                </div>
+              </li>
+            </ul>
+          </ng-container>
+
+          <ng-template #emptyNomina>
+            <div class="history-empty">Sin movimientos.</div>
+          </ng-template>
+          <ng-template #noNomina>
+            <div class="history-empty">No se encontró tarjeta de nómina.</div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</ion-content>

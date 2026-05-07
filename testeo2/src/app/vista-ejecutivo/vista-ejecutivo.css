@@ -1,0 +1,257 @@
+/* Archivo: vista-ejecutivo.component.css */
+:root {
+  --primary-blue: #2451bb;
+  --text-light: #FFFFFF;
+  --border-color: rgba(255, 255, 255, 0.2);
+  --notification-green: #28a745;
+  --surface-color: #384C70;
+}
+
+:host {
+  display: block;
+  height: 100vh;
+  width: 100%;
+}
+
+.executive-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/background1.png');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.page-container {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====================================================== */
+/* NAVBAR */
+/* ====================================================== */
+.navbar {
+  width: 100%;
+  height: 80px;
+  background-color: var(--primary-blue);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.menu-toggle {
+  background: transparent url('../../assets/logout.png') center/30px no-repeat;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+.navbar-logo {
+  height: 50px;
+  width: auto;
+}
+/* ====================================================== */
+
+.content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 20px;
+  font-family: 'Poppins', sans-serif;
+  overflow-y: auto;
+}
+
+.welcome-message {
+  color: var(--text-light);
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.actions-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+/* --- Estilos y animación para el botón principal --- */
+.action-btn-main {
+  background-color: var(--surface-color) !important;
+  border: none;
+  color: var(--text-light);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  width: 220px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ✨ NUEVO: Transición para la animación */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ✨ NUEVO: Efecto hover para levantar el botón */
+.action-btn-main:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.action-btn-inner-box {
+  background: #25324a;
+  border-radius: 10px;
+  width: 180px;
+  height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* --- Estilos y animación para las tarjetas de acción --- */
+.action-card {
+  background-color: var(--surface-color) !important;
+  border: none;
+  border-radius: 12px;
+  width: 140px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  /* ✨ NUEVO: Transición para la animación */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ✨ NUEVO: Efecto hover para levantar la tarjeta */
+.action-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.action-inner-box {
+  background: #25324a;
+  border-radius: 10px;
+  width: 105px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  padding: 10px 5px;
+}
+
+.action-inner-box span {
+  margin-top: 5px;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.icon-wrapper {
+  margin-bottom: 10px;
+}
+
+.icon-wrapper img {
+  width: 36px;
+  height: 36px;
+}
+
+/* --- Título de Actividad y Lista (sin cambios) --- */
+.section-title {
+  color: var(--text-light);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.activity-feed {
+  width: 100%;
+  max-width: 600px;
+  background-color: #101927;
+  border-radius: 8px;
+}
+
+.activity-feed ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-feed li {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.activity-feed li:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  margin-right: 15px;
+  color: #92b1ff;
+}
+
+.activity-feed li span {
+  line-height: 1.4; /* Mejora la legibilidad */
+}
+
+.activity-icon {
+  font-weight: bold;
+  flex-shrink: 0; /* Evita que el icono se encoja */
+  width: 30px; /* Ancho fijo para alinear el texto */
+}
+
+.activity-icon.icon-approve {
+  color: var(--notification-green, #28a745);
+}
+
+.activity-icon.icon-reject {
+  color: #dc3545; /* Rojo de rechazo */
+}
+
+.activity-date {
+  display: block; /* Pone la fecha/motivo en una nueva línea */
+  font-size: 0.85rem;
+  color: #adb5bd; /* Un color más suave */
+  margin-left: 0;
+  margin-top: 4px;
+}

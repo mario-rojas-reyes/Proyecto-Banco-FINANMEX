@@ -1,0 +1,419 @@
+/* Archivo: vista-gerente.component.css */
+
+/* --- Configuración Global --- */
+:host {
+  display: block;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+
+.VISTA-GERENTE {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #233460; /* Main dark blue background */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* ====================================================== */
+/* HEADER / NAVBAR */
+/* ====================================================== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 80px;
+  padding: 0 30px;
+  background-color: #2451bb; /* Slightly lighter blue for header */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  position: relative; /* Needed for z-index */
+  z-index: 100;
+  flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+/* --- Menu/Logout Button --- */
+.main-header .menu-toggle {
+  width: 45px;
+  height: 45px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-image: url('../../assets/logout.png'); /* Logout icon */
+  background-size: 30px;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.2s ease;
+}
+
+.main-header .menu-toggle:hover {
+  transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* --- Logo --- */
+.main-header .logo-img {
+  height: 50px;
+  width: auto;
+}
+
+/* ====================================================== */
+/* MAIN CONTENT AREA */
+/* ====================================================== */
+.main-content {
+  flex: 1; /* Take remaining vertical space */
+  position: relative; /* For background positioning */
+  display: flex;
+  justify-content: center; /* Center content horizontally */
+  align-items: flex-start; /* Align content to the top */
+  padding-top: 30px; /* Space above the content wrapper */
+  padding-bottom: 50px; /* Space below content */
+}
+
+/* --- Background Container --- */
+.background-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Behind content wrapper */
+  overflow: hidden; /* Prevent image overflow */
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cover the area */
+  filter: brightness(0.7) contrast(1.1); /* Adjust image appearance */
+  transform: scale(1.05); /* Slight zoom for effect */
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient overlay */
+  background: linear-gradient(to bottom, rgba(35, 52, 96, 0.8), rgba(35, 52, 96, 0.5) 50%, rgba(35, 52, 96, 0.2));
+}
+
+/* --- Content Wrapper (centers and contains all elements) --- */
+.content-wrapper {
+  position: relative;
+  z-index: 2; /* Above background */
+  width: 100%; /* Full width */
+  max-width: 1280px; /* Max width constraint */
+  padding: 20px; /* Padding inside the wrapper */
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  align-items: center; /* Center horizontally */
+}
+
+/* ====================================================== */
+/* WELCOME MESSAGE & ACTION BUTTONS */
+/* ====================================================== */
+
+.informacin {
+  width: 100%;
+  max-width: 400px; /* Limit width */
+  text-align: center;
+  margin-bottom: 40px; /* Space below welcome message */
+}
+
+.nombre-4 { /* Welcome text style */
+  font-size: 2.5rem; /* Adjusted size */
+  font-family: "Abhaya Libre-Bold", Helvetica, sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Grid layout for action buttons */
+.action-buttons-grid {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  justify-content: center; /* Center buttons horizontally */
+  gap: 30px; /* Space between buttons */
+  width: 100%;
+  max-width: 900px; /* Limit the width of the button grid */
+  margin-bottom: 50px; /* Space below buttons */
+}
+
+/* Base style for all action buttons (including the one changed from div) */
+.action-button {
+  /* Reset button styles */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+  outline: none; /* Remove default focus outline (consider adding custom later) */
+
+  /* Layout */
+  width: 140px; /* Fixed width */
+  display: flex;
+  flex-direction: column; /* Stack icon container and label */
+  align-items: center;
+  gap: 4px; /* Space between icon container and label */
+  transition: transform 0.2s ease, filter 0.2s ease; /* Smooth hover effect */
+}
+
+.action-button:hover {
+  transform: translateY(-4px); /* Lift button slightly on hover */
+  filter: brightness(1.1); /* Slightly brighten on hover */
+}
+
+/* Container for the icon (original overlap-group-2) */
+.action-button .overlap-group-2 {
+  position: relative; /* Changed from absolute for flow */
+  width: 140px;
+  height: 140px;
+  background-color: #384c70; /* Darker square background */
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Adjusted shadow */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px; /* Space below icon container */
+}
+
+/* Inner square (original rectangle-2) */
+.action-button .rectangle-2 {
+  width: 105px;
+  height: 105px;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4); /* Inner shadow for depth */
+  background-color: #233460; /* Main background color */
+  position: absolute; /* Keep absolute within overlap-group */
+  z-index: 1; /* Behind icon */
+}
+
+/* Icon style */
+.action-button .icon { /* Renamed from .usuarios, .img */
+  position: relative; /* Keep relative to place above rectangle-2 */
+  z-index: 2; /* Above inner rectangle */
+  width: 70px; /* Adjusted size */
+  height: 70px;
+  object-fit: contain; /* Ensure icon fits well */
+}
+
+/* Label style */
+.action-button .label { /* Renamed from .nombre, .text-wrapper, .nombre-2, .nombre-3 */
+  font-size: 1rem; /* Adjusted size */
+  font-family: "Abhaya Libre-Bold", Helvetica, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 1.3; /* Adjusted line height */
+  width: 100%; /* Ensure text wraps if needed */
+}
+
+
+/* ====================================================== */
+/* DASHBOARD SECTION (Copied styles, slight adjustments) */
+/* ====================================================== */
+
+.dashboard-principal {
+  width: 100%;
+  max-width: 981px; /* Maintain original max-width */
+  height: auto; /* Allow height to adjust */
+  position: relative; /* Changed from absolute */
+}
+
+.overlap-2 {
+  position: relative;
+  width: 100%; /* Full width of parent */
+  max-width: 931px; /* Maintain inner content width */
+  height: auto; /* Auto height */
+  margin: 0 auto; /* Center the dashboard content */
+  background-color: #272e43; /* Dashboard background */
+  border-radius: 10px; /* Rounded corners */
+  padding: 20px; /* Add padding */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard { /* This div seems empty, possibly for background layer */
+  /* If needed, style it here */
+}
+
+/* Generic styles for dashboard text elements */
+[class^="nombre-"] { /* Selects all classes starting with 'nombre-' */
+  font-family: "Abhaya Libre-Bold", Helvetica, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  font-size: 1rem; /* Default size, adjust specifics below */
+  position: static; /* Remove absolute positioning */
+  transform: none; /* Remove transforms */
+  margin-bottom: 10px; /* Add spacing */
+}
+
+/* Grid layout for dashboard data */
+.overlap-2 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 columns: Sucursal, Depositos, Prestamos, Clientes, Estado */
+  gap: 10px 15px; /* Row and column gap */
+  align-items: center; /* Center items vertically */
+  justify-items: center; /* Center items horizontally */
+}
+
+/* Style headers */
+.nombre-5, .nombre-23, .nombre-24, .nombre-25, .nombre-26 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #bdc3c7; /* Lighter color for headers */
+  grid-column: span 1; /* Each header takes one column */
+  grid-row: 1; /* All headers in the first row */
+  margin-bottom: 15px; /* Space below headers */
+}
+
+/* Style Sucursal names (column 1) */
+.nombre-6, .nombre-7, .nombre-8, .nombre-9 {
+  grid-column: 1; /* Place in the first column */
+  justify-self: start; /* Align text to the start (left) */
+  text-align: left;
+}
+
+/* Style Data points (adjust grid-column based on header) */
+/* Depositos */
+.nombre-10, .nombre-11, .nombre-12, .nombre-13 { grid-column: 2; }
+/* Prestamos */
+.nombre-14, .nombre-15, .nombre-16, .nombre-17 { grid-column: 3; }
+/* Clientes Nuevos */
+.nombre-18, .nombre-20, .nombre-21, .nombre-22 { grid-column: 4; }
+/* Estado - Text */
+.nombre-19, .nombre-27, .nombre-28, .nombre-29 {
+  grid-column: 5;
+  display: flex; /* Use flex to align icon and text */
+  align-items: center;
+  gap: 8px; /* Space between icon and text */
+  justify-self: end; /* Align to the end (right) */
+  text-align: right;
+}
+
+/* Style Status indicators (Ellipses) */
+.ellipse, .ellipse-2, .ellipse-3, .ellipse-4 {
+  width: 15px; /* Smaller indicators */
+  height: 15px;
+  border-radius: 50%;
+  /* Removed absolute positioning */
+  order: -1; /* Place the ellipse before the text in flex */
+}
+.ellipse { background-color: #6aff26; } /* Excelente */
+.ellipse-2 { background-color: #ffb326; } /* Medio */
+.ellipse-3 { background-color: #c62626; } /* Malo */
+.ellipse-4 { background-color: #388119; } /* Bien */
+
+/* Assign correct rows */
+.nombre-6, .nombre-10, .nombre-14, .nombre-18 { grid-row: 2; }
+.nombre-7, .nombre-11, .nombre-15, .nombre-20 { grid-row: 3; }
+.nombre-8, .nombre-12, .nombre-16, .nombre-21 { grid-row: 4; }
+.nombre-9, .nombre-13, .nombre-17, .nombre-22 { grid-row: 5; }
+
+/* Status Text + Icon placement */
+.nombre-19 { grid-row: 2; } .ellipse-4 { grid-row: 2; grid-column: 5;}
+.nombre-27 { grid-row: 3; } .ellipse-3 { grid-row: 3; grid-column: 5;} /* Malo */
+.nombre-28 { grid-row: 4; } .ellipse-2 { grid-row: 4; grid-column: 5;} /* Medio */
+.nombre-29 { grid-row: 5; } .ellipse { grid-row: 5; grid-column: 5;}   /* Excelente */
+
+
+/* Hide lines as they were absolutely positioned */
+.line, .line-2, .line-3, .line-4 {
+  display: none;
+}
+
+/* Add borders using grid properties if needed */
+/* Example: Add horizontal lines between rows */
+.overlap-2 > div:not([class*="nombre-5"]):not([class*="nombre-23"]):not([class*="nombre-24"]):not([class*="nombre-25"]):not([class*="nombre-26"]) { /* Target data cells */
+ /* border-top: 1px solid #4a6572; */ /* Uncomment for lines */
+ /* padding-top: 10px; */
+}
+
+
+/* ====================================================== */
+/* RESPONSIVENESS */
+/* ====================================================== */
+
+@media (max-width: 1100px) {
+  .action-buttons-grid {
+    gap: 20px; /* Reduce gap between buttons */
+    max-width: 700px;
+  }
+  .dashboard-principal {
+     /* Allow dashboard to scale slightly */
+     /* transform: scale(0.95); */
+  }
+}
+
+@media (max-width: 850px) {
+  .main-header { padding: 0 20px; height: 70px;}
+  .main-header .logo-img { height: 40px; }
+  .nombre-4 { font-size: 2rem; } /* Smaller welcome */
+  .action-buttons-grid {
+    gap: 15px;
+    max-width: 500px; /* Further reduce max width */
+  }
+  .action-button { width: 120px; }
+  .action-button .overlap-group-2 { width: 120px; height: 120px; }
+  .action-button .rectangle-2 { width: 90px; height: 90px; }
+  .action-button .icon { width: 60px; height: 60px; }
+  .action-button .label { font-size: 0.9rem; }
+
+  .overlap-2 {
+      grid-template-columns: repeat(5, auto); /* Let columns size auto */
+      padding: 15px;
+      gap: 8px 10px;
+  }
+   [class^="nombre-"] {
+       font-size: 0.85rem; /* Smaller text */
+   }
+   .ellipse, .ellipse-2, .ellipse-3, .ellipse-4 { width: 12px; height: 12px; }
+   .nombre-19, .nombre-27, .nombre-28, .nombre-29 { gap: 5px; } /* Less gap in status */
+   .nombre-5, .nombre-23, .nombre-24, .nombre-25, .nombre-26 { font-size: 0.9rem; } /* Smaller headers */
+}
+
+@media (max-width: 600px) {
+  .main-content { padding: 20px 15px; }
+  .action-buttons-grid {
+     gap: 20px; /* Increase gap slightly for better touch */
+     justify-content: space-around; /* Spread out buttons */
+  }
+  .action-button { width: calc(50% - 20px); } /* Approx 2 columns */
+
+  .overlap-2 {
+      grid-template-columns: repeat(3, 1fr); /* Switch to 3 columns: Sucursal | Data | Estado */
+      gap: 15px 10px;
+  }
+  /* Hide some columns */
+  .nombre-24, .nombre-25, /* Hide Prestamos, Clientes headers */
+  .nombre-14, .nombre-15, .nombre-16, .nombre-17, /* Hide Prestamos data */
+  .nombre-18, .nombre-20, .nombre-21, .nombre-22 { /* Hide Clientes data */
+      display: none;
+  }
+  /* Reassign columns */
+  .nombre-5 { grid-column: 1; text-align: left;} /* Sucursal header */
+  .nombre-23 { grid-column: 2; text-align: center;} /* Depositos header */
+  .nombre-26 { grid-column: 3; text-align: right;} /* Estado header */
+
+  .nombre-6, .nombre-7, .nombre-8, .nombre-9 { grid-column: 1; grid-row: auto; text-align: left; } /* Sucursales */
+  .nombre-10, .nombre-11, .nombre-12, .nombre-13 { grid-column: 2; grid-row: auto; text-align: center; } /* Depositos */
+  .nombre-19, .nombre-27, .nombre-28, .nombre-29 { grid-column: 3; grid-row: auto; text-align: right; justify-self: end; } /* Estados */
+  .ellipse, .ellipse-2, .ellipse-3, .ellipse-4 { grid-column: 3; grid-row: auto; } /* Ensure icons stay in col 3 */
+
+  /* Ensure rows line up */
+  .nombre-6, .nombre-10, .nombre-19, .ellipse-4 { grid-row: 2; }
+  .nombre-7, .nombre-11, .nombre-27, .ellipse-3 { grid-row: 3; }
+  .nombre-8, .nombre-12, .nombre-28, .ellipse-2 { grid-row: 4; }
+  .nombre-9, .nombre-13, .nombre-29, .ellipse { grid-row: 5; }
+
+}

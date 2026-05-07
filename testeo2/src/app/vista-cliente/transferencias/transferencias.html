@@ -1,0 +1,201 @@
+<ion-content>
+<main class="VISTA-CLIENTE">
+  <header class="main-header">
+    <button class="menu-toggle" type="button" (click)="onOpcionesClick()" aria-label="Regresar"></button>
+    <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+  </header>
+
+  <div class="main-content">
+    <div class="background-container">
+      <img class="background-image" src="assets/background.png" alt="Fondo arquitectónico del banco" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="send-money-action">
+        <div class="icon-circle">
+          <img src="assets/transferencias.png" alt="" />
+        </div>
+        <p class="action-text-titulo">Enviar dinero</p>
+      </div>
+
+      <div class="transfer-card" *ngIf="currentStep === 'initial'">
+        <h2 class="card-title">CUENTA EFECTIVA DIGITAL</h2>
+        <p class="card-label">Selecciona cuenta de origen</p>
+
+        <div class="select-wrapper">
+          <select class="card-select" [(ngModel)]="selectedAccountId" (ngModelChange)="onCambioCuenta()" required>
+            <option [ngValue]="null" disabled>Seleccionar cuenta...</option>
+            <option *ngFor="let c of cuentas" [ngValue]="c.id">
+              {{ c.alias }} • {{ c.numero || ('**** ' + (c.numeroTarjeta || c.id.toString()).slice(-4)) }}
+              ({{ c.saldo | number:'1.2-2' }} {{ c.moneda }})
+            </option>
+          </select>
+        </div>
+
+        <p class="card-action">Selecciona a quién enviar:</p>
+        <hr class="card-divider" />
+
+        <div class="actions-row">
+          <div class="action-item" (click)="onAgregarCuentaClick()">
+            <div class="action-icon-wrapper">
+              <img src="assets/add-user.png" alt="Nueva cuenta" class="action-icon" />
+            </div>
+            <p class="action-text">Nueva<br>cuenta</p>
+          </div>
+          <div class="action-item" (click)="onCuentasRegistradasClick()">
+            <div class="action-icon-wrapper">
+              <img src="assets/list-check.png" alt="Cuentas registradas" class="action-icon" />
+            </div>
+            <p class="action-text">Cuentas<br>registradas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer-card contact-list-card" *ngIf="currentStep === 'select-contact'">
+        <h2 class="card-title">Seleccionar Contacto Guardado</h2>
+        <hr class="card-divider" />
+        <div *ngIf="cargandoContactos" class="loading-message">Cargando contactos...</div>
+
+        <ng-container *ngIf="!cargandoContactos && contactosGuardados.length > 0">
+          <ul class="contact-list">
+            <li *ngFor="let contacto of contactosGuardados" class="contact-item">
+              <label>
+                <input type="radio" name="selectedContact" [value]="contacto.id" [(ngModel)]="selectedContactId" />
+                <div class="contact-info">
+                  <span class="contact-name">{{ contacto.nombre }}</span>
+                  <span class="contact-account">
+                    {{ contacto.tipo === 'TARJETA' ? '**** ' + contacto.cuenta.slice(-4) : 'CLABE ' + contacto.cuenta.slice(-4) }}
+                    <span *ngIf="contacto.banco" class="contact-bank">({{ contacto.banco }})</span>
+                  </span>
+                </div>
+              </label>
+            </li>
+          </ul>
+          <button class="submit-button continue-from-select"
+                  (click)="onContinuarDesdeSeleccion()"
+                  [disabled]="selectedContactId === null">
+            Continuar con Selección
+          </button>
+        </ng-container>
+
+        <div *ngIf="!cargandoContactos && contactosGuardados.length === 0" class="empty-message">
+          No tienes contactos guardados. Puedes agregarlos desde la pantalla de "Nueva cuenta".
+        </div>
+      </div>
+
+      <div class="transfer-card" *ngIf="currentStep === 'same-bank'">
+        <h2 class="card-title">CUENTA MISMO BANCO (FINANMEX)</h2>
+        <p class="card-label">Saldo Origen:</p>
+        <p class="card-balance">{{ saldoFormateado }}</p>
+        <hr class="card-divider" />
+
+        <div class="form-grid">
+          <input type="text" class="form-input"
+                 [value]="cuentaSeleccionada?.alias + ' • ' + (cuentaSeleccionada?.numero || '**** ' + (cuentaSeleccionada?.numeroTarjeta || '').slice(-4))"
+                 readonly/>
+
+          <input type="text" class="form-input"
+                 [(ngModel)]="numeroTarjetaDestino"
+                 placeholder="Número de tarjeta destino (16 dígitos)"
+                 name="numeroTarjetaDestino" inputmode="numeric" pattern="\\d{18}" maxlength="18"
+                 autocomplete="off"
+                 [readonly]="isContactSelected"
+                 (input)="onNumeroDestinoChange($event.target.value)"
+                 (blur)="onNumeroDestinoChange(numeroTarjetaDestino)" />
+
+          <div class="form-input bank-field">
+            <input type="text" class="form-input"
+                   [value]="isLookingUpBank ? 'Buscando banco…' : (bankName || '(Emisor desconocido)')"
+                   name="bankName" readonly aria-live="polite" [attr.aria-busy]="isLookingUpBank"/>
+          </div>
+
+          <input type="text" [(ngModel)]="recipientName" placeholder="Nombre del beneficiario"
+                 name="recipientName" class="form-input" [readonly]="isContactSelected" />
+
+          <button type="button" class="save-contact-button"
+                  (click)="onGuardarContactoClick()"
+                  *ngIf="!isContactSelected">
+            Guardar Contacto
+          </button>
+
+          <input type="number" [(ngModel)]="amount" placeholder="Monto a transferir"
+                 name="amount" min="0" step="0.01" class="form-input" />
+
+          <input type="text" [(ngModel)]="concept" placeholder="Concepto" name="concept" class="form-input" />
+
+          <button class="submit-button" (click)="abrirConfirmacion()">Continuar</button>
+        </div>
+      </div>
+
+      <div class="transfer-card" *ngIf="currentStep === 'different-bank'">
+        <h2 class="card-title">CUENTA OTRO BANCO (SPEI)</h2>
+        <p class="card-label">Saldo Origen:</p>
+        <p class="card-balance">{{ saldoFormateado }}</p>
+        <hr class="card-divider" />
+
+        <div class="form-grid">
+          <input type="text" class="form-input"
+                 [value]="cuentaSeleccionada?.alias + ' • ' + (cuentaSeleccionada?.numero || '**** ' + (cuentaSeleccionada?.numeroTarjeta || '').slice(-4))"
+                 readonly/>
+
+          <input type="text" class="form-input"
+                 placeholder="CLABE (18 dígitos)"
+                 [(ngModel)]="numeroTarjetaDestino"
+                 name="clabeDestino" inputmode="numeric" pattern="\\d{18}" maxlength="18"
+                 autocomplete="off"
+                 [readonly]="isContactSelected"
+                 (input)="onNumeroDestinoChange($event.target.value)"
+                 (blur)="onNumeroDestinoChange(numeroTarjetaDestino)" />
+
+          <div class="form-input bank-field">
+            <input type="text" class="form-input"
+                   [value]="isLookingUpBank ? 'Buscando banco…' : (bankName || '(Banco no encontrado)')"
+                   name="bankNameOtro" readonly aria-live="polite" [attr.aria-busy]="isLookingUpBank"/>
+            
+            </div>
+
+          <input type="text" class="form-input" placeholder="Beneficiario"
+                 [(ngModel)]="recipientName" name="recipientNameOtro"
+                 [readonly]="isContactSelected" />
+
+          <button type="button" class="save-contact-button"
+                  (click)="onGuardarContactoClick()"
+                  *ngIf="!isContactSelected">
+            Guardar Contacto
+          </button>
+
+          <input type="number" class="form-input" placeholder="Monto"
+                 [(ngModel)]="amount" name="amountOtro" min="0" step="0.01"/>
+
+          <input type="text" class="form-input" placeholder="Concepto"
+                 [(ngModel)]="concept" name="conceptOtro"/>
+
+          <button class="submit-button" (click)="abrirConfirmacion()">Continuar</button>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" *ngIf="showConfirm"></div>
+      <div class="modal" *ngIf="showConfirm" role="dialog" aria-modal="true" aria-labelledby="confTitle">
+        <h3 id="confTitle">Confirmar transferencia</h3>
+        <div class="confirm-grid">
+          <div class="row"><span>Monto:</span><strong>{{ formatMoney(montoNum) }}</strong></div>
+          <div class="row"><span>Comisión (7%):</span><strong>{{ formatMoney(comisionEstim) }}</strong></div>
+          <hr />
+          <div class="row"><span>Saldo actual:</span><strong>{{ formatMoney(saldoDisponible) }}</strong></div>
+          <div class="row total"><span>Cargo total:</span><strong>{{ formatMoney(totalCargo) }}</strong></div>
+          <div class="row" *ngIf="saldoPostOperacion !== null">
+            <span>Saldo después:</span>
+            <strong [style.color]="saldoPostOperacion < 0 ? '#b00020' : 'inherit'">{{ formatMoney(saldoPostOperacion) }}</strong>
+          </div>
+        </div>
+        <div class="confirm-actions">
+          <button class="btn-cancel" (click)="cancelarConfirmacion()">Cancelar</button>
+          <button class="btn-ok" (click)="confirmarTransferencia()">Confirmar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+</ion-content>

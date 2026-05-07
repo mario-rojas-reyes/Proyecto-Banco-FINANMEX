@@ -1,0 +1,89 @@
+<ion-content>
+<div class="executive-background"></div>
+
+<div class="page-container">
+  <header class="navbar">
+    <button class="menu-toggle" aria-label="Cerrar sesión" (click)="onOpcionesClick()">
+    </button>
+    <img src="/assets/logo-finanmex1.png" alt="Logo FINANMEX" class="navbar-logo">
+  </header>
+
+  <main class="content">
+    <h1 class="welcome-message">Bienvenido, {{ userName }}.</h1>
+    
+    <div class="actions-container">
+      
+      <button class="action-btn-main" (click)="onAutorizarClick()">
+        <div class="action-btn-inner-box">
+          <div class="action-btn-inner-box-content">
+            Autorizar solicitudes
+          </div>
+        </div>
+      </button>
+
+      <div class="action-card">
+        <div class="action-inner-box">
+          <div class="icon-wrapper">
+            <img src="/assets/icons/user-plus.svg" alt="Abrir cuenta">
+          </div>
+          <span>Abrir nueva<br>cuenta</span>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-inner-box">
+          <div class="icon-wrapper">
+            <img src="/assets/icons/user-minus.svg" alt="Cerrar cuenta">
+          </div>
+          <span>Cerrar<br>cuenta</span>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-inner-box">
+          <div class="icon-wrapper">
+            <img src="/assets/icons/search.svg" alt="Retiros">
+          </div>
+          <span>Retiros</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Actividad reciente del Ejecutivo.</h2>
+
+    <div class="activity-feed">
+      
+      <ul *ngIf="loadingActividad">
+        <li><span class="activity-icon">[...]</span><span>Cargando actividad...</span></li>
+      </ul>
+
+      <ul *ngIf="!loadingActividad && actividadReciente.length === 0">
+        <li><span class="activity-icon">[-]</span><span>No hay actividad reciente registrada.</span></li>
+      </ul>
+
+      <ul *ngIf="!loadingActividad && actividadReciente.length > 0">
+        
+        <li *ngFor="let actividad of actividadReciente" [ngSwitch]="actividad.SOL_Estatus">
+          
+          <ng-container *ngSwitchCase="'APROBADA'">
+            <span class="activity-icon icon-approve">[✓]</span>
+            <span>
+              <strong>Aprobó</strong> crédito para <strong>{{ actividad.nombreCliente }}</strong>.
+              <span class="activity-date">{{ actividad.SOL_FechaDecision | date:'dd/MM/yy h:mm a' }}</span>
+            </span>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'RECHAZADA'">
+            <span class="activity-icon icon-reject">[X]</span>
+            <span>
+              <strong>Rechazó</strong> crédito para <strong>{{ actividad.nombreCliente }}</strong>.
+              <span class="activity-date">(Motivo: {{ actividad.SOL_NotasDecision }})</span>
+            </span>
+          </ng-container>
+
+        </li>
+      </ul>
+    </div>
+    </main>
+</div>
+</ion-content>

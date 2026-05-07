@@ -1,0 +1,349 @@
+/*
+ * REEMPLAZO COMPLETO
+ * Este archivo ahora usa los estilos de 'transferencias.css'
+ * para mantener consistencia visual.
+*/
+
+/* Importar resets básicos (ya está en transferencias.css pero lo ponemos por si acaso) */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+
+/* --- Configuración Global --- */
+:host {
+  display: block;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.VISTA-CLIENTE {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #233460;
+  position: relative;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif; /* Fuente consistente */
+}
+
+/* ====================================================== */
+/* HEADER / NAVBAR (Copiado de transferencias) */
+/* ====================================================== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 80px;
+  padding: 0 30px;
+  background-color: #2451bb;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.main-header .menu-toggle {
+  width: 45px;
+  height: 45px;
+  background: url("../../../assets/return.png") center/30px no-repeat;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.main-header .menu-toggle:hover { transform: scale(1.1); }
+.main-header .logo-img { height: 50px; width: auto; }
+
+/* ====================================================== */
+/* ÁREA DE CONTENIDO PRINCIPAL Y FONDO */
+/* ====================================================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+}
+
+.background-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(14, 38, 93, 0.6);
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* ====================================================== */
+/* ===== TÍTULO DE SECCIÓN (Copiado de transferencias) ===== */
+/* ====================================================== */
+.send-money-action {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  cursor: default;
+  margin-bottom: 20px;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 900px; /* Más ancho para el form de crédito */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  border: 3px solid #50c41f;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.icon-circle img {
+  width: 40px;
+  height: 40px;
+}
+
+.action-text-titulo {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 35px;
+  color: white;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* ====================================================== */
+/* ===== TARJETA BLANCA (Copiado de transferencias) ===== */
+/* ====================================================== */
+.transfer-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 900px; /* Más ancho para el form de crédito */
+  width: 100%;
+}
+
+/* ====================================================== */
+/* ===== NUEVOS ESTILOS PARA FORMULARIO DE CRÉDITO ===== */
+/* ====================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas por defecto */
+  gap: 20px 25px; /* Espacio vertical y horizontal */
+  width: 100%;
+  align-items: start;
+}
+
+/* Contenedor para label + input + error */
+.form-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Espacio entre label, input y error */
+  grid-column: span 1; /* Ocupa 1 columna por defecto */
+}
+
+/* Modificador para que ocupe 2 columnas */
+.form-input-container.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-grid label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #333;
+  font-weight: 600;
+  text-align: left;
+}
+
+.form-input {
+  background-color: #f8f9fa;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: #2451bb;
+  box-shadow: 0 0 0 3px rgba(36, 81, 187, 0.1);
+}
+
+.form-input[readonly], .form-input:disabled {
+  background-color: #e9ecef; /* Gris para deshabilitados */
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Títulos de sección dentro del formulario */
+.form-section-title {
+  grid-column: 1 / -1; /* Ocupa todo el ancho */
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 15px 0 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #2451bb;
+}
+.form-section-title:first-of-type {
+  margin-top: 0;
+}
+
+.form-subsection-title {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 10px 0 -10px 0;
+}
+
+.form-instructions {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+  margin-top: -10px;
+}
+
+/* Estilos de validación y mensajes */
+.validation-error {
+  color: #b00020; /* Rojo de error */
+  font-size: 13px;
+  font-weight: 500;
+  padding-left: 5px;
+}
+
+.form-input.invalid-input {
+  border-color: #b00020 !important;
+  background-color: #fff8f8;
+}
+
+.loading-message {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  padding: 40px;
+}
+
+.error-message, .success-message {
+  text-align: center;
+  padding: 14px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 15px;
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+.success-message {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Botón de envío */
+.submit-button {
+  background-color: #2451bb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 25px; /* Más grande */
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600; /* Más grueso */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  grid-column: 1 / -1;
+  max-width: 250px; /* Ancho máximo */
+  justify-self: center; /* Centrado en la grilla */
+  margin-top: 20px;
+}
+.submit-button:hover {
+  background-color: #1a3d8f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(36, 81, 187, 0.3);
+}
+.submit-button:active { transform: translateY(0); }
+.submit-button:disabled {
+  background-color: #a9bceb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ====================================================== */
+/* RESPONSIVIDAD */
+/* ====================================================== */
+@media (max-width: 768px) {
+  .main-header { padding: 0 20px; }
+  .main-header .logo-img { height: 40px; }
+  .main-content { padding: 30px 20px; }
+  .send-money-action { 
+    margin-left: 0; 
+    margin-right: 0; 
+    max-width: 100%; 
+    gap: 15px;
+  }
+  .icon-circle { width: 60px; height: 60px; }
+  .icon-circle img { width: 30px; height: 30px; }
+  .action-text-titulo { font-size: 28px; }
+  .transfer-card { padding: 30px 25px; max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .action-text-titulo { font-size: 24px; }
+  .transfer-card { padding: 25px 20px; }
+
+  /* Grid a una columna en móvil */
+  .form-grid {
+     grid-template-columns: 1fr;
+     gap: 18px; /* Solo espacio vertical */
+  }
+  /* Todos los contenedores ocupan 1 columna */
+  .form-input-container {
+     grid-column: 1 / -1;
+  }
+  .submit-button {
+    width: 100%; 
+    max-width: 100%;
+  }
+}

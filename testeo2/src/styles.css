@@ -1,0 +1,53 @@
+/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&display=swap");
+
+/* Reset global */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+
+/* ===== Layout global de la app ===== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* Solo ion-content hace scroll */
+body {
+  overflow: hidden;
+}
+
+/* Ionic ocupando toda la pantalla */
+app-root,
+ion-app {
+  height: 100%;
+}
+
+/* Asegúrate de que ion-content pueda desplazarse */
+ion-content {
+  --overflow: auto;
+}
+
+/* ===== Variables globales ===== */
+:root {
+  --bg-dark-blue: #1B263B;
+  --text-light: #FFFFFF;
+  --primary-blue: #386CE6;
+  --text-dark: #333333;
+  --text-secondary: #8A94A6;
+  --border-color: #D9DEE8;
+  --input-bg: #F0F2F5;
+  --bg-card: rgba(230, 235, 240, 0.85);
+  --surface-color: #384C70;
+  --color-primario: #233460;
+  --color-fondo-tarjeta: #EBF0F7;
+  --color-texto-principal: #000000;
+  --color-texto-secundario: #233460;
+  --color-borde: #B0B0B0;
+  --color-blanco: #FFFFFF;
+  --color-verde-activo: #4CAF50;
+}

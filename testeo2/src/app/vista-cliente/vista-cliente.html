@@ -1,0 +1,117 @@
+
+  <div class="modal-backdrop" *ngIf="notificacionCredito"></div>
+  <div class="modal" *ngIf="notificacionCredito" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <ng-container [ngSwitch]="notificacionCredito.estatus">
+
+      <ng-container *ngSwitchCase="'OFERTA'">
+        <h3 id="modalTitle" class="modal-title-info">¡Tenemos una oferta para ti!</h3>
+        <div class="modal-content">
+          <p>Hemos pre-aprobado una línea de crédito para ti por hasta</p>
+          <p class="modal-amount">{{ notificacionCredito.montoSugerido | currency:'MXN' }}</p>
+          <p>¿Te gustaría completar tu solicitud ahora?</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="cerrarNotificacion('ignorar')">Ahora no</button>
+          <button class="btn-ok" (click)="cerrarNotificacion('solicitar')">Sí, solicitar</button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'APROBADA'">
+        <h3 id="modalTitle" class="modal-title-success">¡Felicidades!</h3>
+        <div class="modal-content">
+          <p>Tu línea de crédito ha sido <strong>APROBADA</strong>.</p>
+          <p>Tu nuevo límite de crédito es:</p>
+          <p class="modal-amount">{{ notificacionCredito.limite | currency:'MXN' }}</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ok" (click)="cerrarNotificacion('ver')">Entendido</button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'RECHAZADA'">
+        <h3 id="modalTitle" class="modal-title-error">Solicitud Actualizada</h3>
+        <div class="modal-content">
+          <p>Tu solicitud de crédito ha sido <strong>RECHAZADA</strong>.</p>
+          <p class="modal-note"><strong>Motivo:</strong> {{ notificacionCredito.notas || 'No especificado' }}</p>
+          <p>Puedes intentarlo de nuevo en 30 días.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ok" (click)="cerrarNotificacion('ignorar')">Entendido</button>
+        </div>
+      </ng-container>
+
+    </ng-container>
+  </div>
+<ion-content>
+  <main class="VISTA-CLIENTE">
+
+    <header class="main-header">
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" (click)="onOpcionesClick()"></button>
+      <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+    </header>
+
+    <div class="main-content">
+      <div class="background-container">
+        <img class="background-image" src="assets/fondo-cliente.png" alt="Fondo arquitectónico del banco" />
+        <div class="background-overlay"></div>
+      </div>
+
+      <div class="content-wrapper">
+        <section class="informacin" aria-labelledby="user-greeting">
+          <h1 class="nombre" id="user-greeting">Hola, {{ userName }}.</h1>
+          <p class="dinero" aria-label="Saldo disponible: {{ accountBalance }} {{ currency }}">
+            $<span class="text-wrapper">{{ accountBalance }}</span>
+            <span class="span"> {{ currency }}</span>
+          </p>
+        </section>
+
+        <nav class="banking-services" aria-label="Servicios bancarios">
+          <button class="service-button" type="button" aria-label="Realizar consultas" (click)="onConsultasClick()">
+            <img src="assets/consultas.png" alt="" />
+            <span>Consultas</span>
+          </button>
+          <button class="service-button" type="button" aria-label="Realizar transferencias"
+            (click)="onTransferenciasClick()">
+            <img src="assets/transferencias.png" alt="" />
+            <span>Transferencias</span>
+          </button>
+          <button class="service-button" type="button" aria-label="Realizar retiros" (click)="onRetirosClick()">
+            <img src="assets/Retiros.png" alt="" />
+            <span>Depositar</span>
+          </button>
+          <button class="service-button" type="button" aria-label="Realizar pagos" (click)="onPagosClick()">
+            <img src="assets/pagos.png" alt="" />
+            <span>Pagos</span>
+          </button>
+
+          <div [ngSwitch]="creditoEstatus" class="service-button-wrapper">
+
+            <button *ngSwitchCase="'APROBADA'" class="service-button" type="button" aria-label="Ver mi línea de crédito"
+              (click)="onMiCreditoClick()">
+              <img src="assets/solicitar.png" alt="" />
+              <span>Mi Línea<br>de Crédito</span>
+            </button>
+
+            <button *ngSwitchCase="'PENDIENTE'" class="service-button" type="button" aria-label="Solicitud en revisión"
+              [disabled]="true" title="Tu solicitud está siendo revisada por un ejecutivo">
+              <img src="assets/consultas.png" alt="" style="opacity: 0.6;" />
+              <span class="disabled-text">Solicitud<br>en Revisión</span>
+            </button>
+
+            <button *ngSwitchDefault class="service-button" type="button" aria-label="Solicitar crédito"
+              (click)="onSolicitarCreditoClick()">
+              <img src="assets/solicitar.png" alt="" />
+              <span>Solicitar<br>crédito</span>
+            </button>
+          </div>
+          <button class="service-button" type="button" aria-label="Solicitar préstamo"
+            (click)="onSolicitarPrestamoClick()">
+            <img src="assets/prestamos.png" alt="" />
+            <span>Solicitar préstamo</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </main>
+</ion-content>

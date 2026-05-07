@@ -1,0 +1,106 @@
+<ion-content>
+<main class="VISTA-OPERACIONES">
+  <header class="main-header">
+    <button class="menu-toggle return-button" type="button" aria-label="Volver" (click)="onVolverClick()"></button>
+    <img class="logo-img" src="assets/logo-finanmex1.png" alt="Logo de FINANMEX" />
+    <div style="width: 45px;"></div> </header>
+
+  <div class="main-content">
+    <div class="background-container">
+      <img class="background-image" src="assets/background2.png" alt="Fondo decorativo" />
+      <div class="background-overlay"></div>
+    </div>
+
+    <div class="content-wrapper-table">
+      
+      <h1 class="page-title">Autorizar Solicitudes de Crédito</h1>
+
+      <div *ngIf="loading" class="loading-message">
+        Cargando solicitudes pendientes...
+      </div>
+
+      <div *ngIf="!loading && errorMessage" class="no-data error">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="!loading && !errorMessage && solicitudes.length === 0" class="no-data">
+        No hay solicitudes pendientes por revisar.
+      </div>
+
+      <div *ngIf="!loading && solicitudes.length > 0" class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Sol.</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>CURP</th>
+              <th>RFC</th>
+              <th>Ingreso Mensual</th>
+              <th>Referencia 1</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of solicitudes">
+              <td>{{ s.SOL_ID }}</td>
+              <td>{{ s.SOL_FechaSolicitud | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ s.nombreCliente }}</td>
+              <td>{{ s.PEC_CURP }}</td>
+              <td>{{ s.PEC_RFC }}</td>
+              <td class="amount income">{{ s.PEC_IngresoMensual | currency:'MXN' }}</td>
+              <td>{{ s.SOL_Ref1_Nombre }} ({{ s.SOL_Ref1_Telefono }})</td>
+              <td class="actions">
+                <button class="btn btn-approve" (click)="abrirModalAprobar(s)">Aprobar</button>
+                <button class="btn btn-reject" (click)="onRechazar(s)">Rechazar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="modalVisible"></div>
+  <div class="modal" *ngIf="modalVisible" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    
+    <form [formGroup]="aprobacionForm" (ngSubmit)="confirmarAprobacion()">
+      <h3 id="modalTitle">Aprobar Crédito (ID: {{ solicitudSeleccionada?.SOL_ID }})</h3>
+      
+      <p class="modal-info">
+        Cliente: <strong>{{ solicitudSeleccionada?.nombreCliente }}</strong><br>
+        Ingreso: <strong>{{ solicitudSeleccionada?.PEC_IngresoMensual | currency:'MXN' }}</strong>
+      </p>
+
+      <div class="form-group">
+        <label for="montoAprobado">Límite de Crédito Aprobado *</label>
+        <input type="number" id="montoAprobado" formControlName="montoAprobado" placeholder="Ej. 50000">
+        <div *ngIf="aprobacionForm.get('montoAprobado')?.invalid && aprobacionForm.get('montoAprobado')?.touched" class="validation-error">
+          Monto requerido (mín. $5,000).
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="tasaOrdinaria">Tasa Interés Ordinaria Anual (%) *</label>
+        <input type="number" id="tasaOrdinaria" formControlName="tasaOrdinaria" placeholder="Ej. 29.9">
+         <div *ngIf="aprobacionForm.get('tasaOrdinaria')?.invalid && aprobacionForm.get('tasaOrdinaria')?.touched" class="validation-error">
+          Tasa requerida (ej. 15-50%).
+        </div>
+      </div>
+      
+       <div class="form-group">
+        <label for="notas">Notas (Opcional)</label>
+        <input type="text" id="notas" formControlName="notas">
+      </div>
+      
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" (click)="cerrarModal()" [disabled]="isSubmitting">Cancelar</button>
+        <button type="submit" class="btn btn-ok" [disabled]="isSubmitting || aprobacionForm.invalid">
+          {{ isSubmitting ? 'Aprobando...' : 'Confirmar Aprobación' }}
+        </button>
+      </div>
+    </form>
+    
+  </div>
+</main>
+</ion-content>

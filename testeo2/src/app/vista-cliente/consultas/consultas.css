@@ -1,0 +1,339 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap');
+
+/* --- Configuración Global --- */
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+    /* <-- ESTA ES LA LÍNEA AÑADIDA */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.VISTA-CLIENTE {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: #233460;
+    overflow-x: hidden;
+}
+
+/* ====================================================== */
+/* HEADER / NAVBAR */
+/* ====================================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+    padding: 0 30px;
+    background-color: #2451bb;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+.main-header .menu-toggle {
+    width: 45px;
+    height: 45px;
+    background: transparent url('../../../assets/return.png') center/30px no-repeat;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.main-header .menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+.main-header .logo-img {
+    height: 50px;
+    width: auto;
+}
+
+/* ====================================================== */
+/* ÁREA DE CONTENIDO PRINCIPAL Y FONDO */
+/* ====================================================== */
+.main-content {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.1;
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.account-column {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 450px;
+    isolation: isolate;
+}
+
+/* ====================================================== */
+/* ===== DISEÑO DE TARJETA BANCARIA ===== */
+/* ====================================================== */
+.bank-card {
+    color: #E5E7EB;
+    border-radius: 15px;
+    padding: 25px;
+    height: 240px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+/* --- Variantes de color --- */
+.debit-card {
+    background: linear-gradient(45deg, #445887, #2c3e6a);
+}
+
+.payroll-card {
+    background: linear-gradient(45deg, #374151, #212936);
+}
+
+/* --- Cabecera de la tarjeta --- */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bank-name {
+    font-size: 20px;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.card-chip {
+    width: 50px;
+    height: 40px;
+    background-color: #d6b56e;
+    border-radius: 5px;
+}
+
+/* --- Número de la tarjeta --- */
+.card-number {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #FFF;
+}
+
+/* --- Pie de la tarjeta (Titular y Expiración) --- */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 14px;
+}
+
+.info-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    display: block;
+}
+
+.info-value {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 16px;
+    color: #E5E7EB;
+}
+
+/* ====================================================== */
+/* HISTORIAL */
+/* ====================================================== */
+.history-container {
+    background-color: #E5E7EB;
+    border-radius: 10px;
+    padding: 25px;
+    min-height: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.history-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: #4B5563;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ====================================================== */
+/* ===== LÓGICA DE VOLTEO DE TARJETA ===== */
+/* ====================================================== */
+
+/* 1. El contenedor de la escena 3D */
+.card-scene {
+    width: 100%;
+    height: 240px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* 2. El elemento que realmente gira */
+.card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+/* 3. La clase que aplica el TS para voltear */
+.card-flipper.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* 4. Estilos para AMBAS caras (frontal y trasera) */
+.card-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* 5. Pre-rota la cara trasera */
+.card-face-back {
+    transform: rotateY(180deg);
+}
+
+/* Devuelve el flexbox SOLO a la cara frontal */
+.card-face-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* --- Estilos para la cara trasera --- */
+.magnetic-stripe {
+    width: 100%;
+    height: 45px;
+    background-color: #333;
+    position: absolute;
+    top: 25px;
+    left: 0;
+}
+
+.card-back-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+}
+
+.card-cvv-info {
+    text-align: left;
+}
+
+.card-details {
+    text-align: right;
+}
+
+.card-face-back .info-label {
+    color: #9CA3AF;
+}
+
+.card-face-back .info-value {
+    color: #E5E7EB;
+}
+
+.history-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.history-item { background: rgba(255,255,255,.06); border-radius: 12px; padding: .75rem 1rem; }
+.history-row { display: flex; align-items: center; justify-content: space-between; }
+.history-main { display: flex; align-items: center; gap: .5rem; }
+.history-direction { font-weight: 600; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; }
+.history-direction.income { background: rgba(0,200,0,.15); }
+.history-direction.expense { background: rgba(200,0,0,.15); }
+.history-amount { font-weight: 700; }
+.history-amount.income { color: #1aa31a; }
+.history-amount.expense { color: #d14; }
+.history-meta { display: flex; gap: 1rem; opacity: .8; font-size: .85rem; margin-top: .25rem; }
+.history-loading, .history-empty { opacity: .8; font-style: italic; padding: .5rem 0; }
+
+
+/* ====================================================== */
+/* ===== CORRECCIÓN DE HOVER (sin interferencia) ===== */
+/* ====================================================== */
+
+/* Hover solo cuando NO está volteada */
+.card-flipper:not(.is-flipped):hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* ====================================================== */
+/* RESPONSIVIDAD */
+/* ====================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 0 20px;
+    }
+
+    .main-header .logo-img {
+        height: 40px;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .account-column {
+        width: 100%;
+        max-width: 500px;
+    }
+}
